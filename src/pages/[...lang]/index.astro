@@ -27,6 +27,12 @@ const headline = posts[0]!;
 // 文章是定时发布的,首页会从 1 篇慢慢长到 N 篇:头条一篇放大,其余排成一列「标题 + 摘要 + 缩略图」的行,任何篇数都排得齐
 const rest = posts.slice(1);
 const site = Astro.site!;
+// 主题列表在页面里出现两次:窄屏是头条上面的一排文字标签,宽屏挪到右栏推广卡下面(竖排),所以先算一份
+const topics = CATEGORIES.filter((c) => counts.has(c)).map((c) => ({
+  href: topicPath(locale, c),
+  name: m.categories[c].name,
+  count: counts.get(c),
+}));
 ---
 
 <BaseLayout
@@ -54,11 +60,11 @@ const site = Astro.site!;
             <nav class="tabs" aria-label={m.home.topics}>
               <ul role="list">
                 {
-                  CATEGORIES.filter((c) => counts.has(c)).map((c) => (
+                  topics.map((t) => (
                     <li>
-                      <a href={topicPath(locale, c)}>
-                        {m.categories[c].name}
-                        <span class="count">{counts.get(c)}</span>
+                      <a href={t.href}>
+                        {t.name}
+                        <span class="count">{t.count}</span>
                       </a>
                     </li>
                   ))
@@ -77,7 +83,24 @@ const site = Astro.site!;
     {
       posts.length > 0 && (
         <div class="top-side">
-          <CtaCard locale={locale} variant="side" placement="home_side" />
+          <div class="side-card">
+            <CtaCard locale={locale} variant="side" placement="home_side" />
+          </div>
+          {/* 和文章页右栏一样:推广卡在上、列表贴底,右栏底边和头条封面底边对齐,卡片下面不留一大块空白 */}
+          <nav class="side-topics" aria-label={m.home.topics}>
+            <ul role="list">
+              {
+                topics.map((t) => (
+                  <li>
+                    <a href={t.href}>
+                      {t.name}
+                      <span class="count">{t.count}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
         </div>
       )
     }
@@ -120,15 +143,79 @@ const site = Astro.site!;
       grid-template-columns: minmax(0, 1fr) 18rem;
       column-gap: 3.5rem;
     }
+    /* 右栏拉到和左栏一样高(grid 默认 stretch):推广卡贴顶(和标题顶边对齐,等于 .masthead 的上内边距),
+       主题列表贴底(和头条封面底边对齐),中间的空隙由 space-between 吃掉 */
     .top-side {
-      display: block;
-      align-self: start;
-      /* 卡片顶边和标题顶边对齐:等于 .masthead 的上内边距 */
-      padding-block-start: clamp(2.5rem, 6vw, 4.25rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-block-start: 3rem;
+    }
+    /* 卡片吃掉右栏的剩余高度(主题少、左栏更高的语言,比如只有一个主题时),多出来的高度匀进卡片各块之间,不在卡片下面留空 */
+    .side-card {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+    .side-card :global(.cta) {
+      flex: 1;
+      align-content: space-between;
+    }
+    .top-main .masthead {
+      padding-block-start: 3rem;
+      padding-block-end: 1.25rem;
+    }
+    /* 左栏也是一列撑满:头条吃掉标题以下所有剩余高度,封面铺满整个头条的高度(裁中间),
+       不再是一张小图悬在文字中间、上下各一块空白(2026-11-29 用户:「空白太多了…让推荐文章占满内容」) */
+    .top-main {
+      display: flex;
+      flex-direction: column;
+    }
+    .top-main .feature {
+      display: flex;
+      flex: 1;
+      padding-block-start: 1.5rem;
+    }
+    .feature :global(.card.featured) {
+      flex: 1;
+      align-items: stretch;
+    }
+    .feature :global(.card.featured .media) {
+      min-block-size: 15rem;
+    }
+    .feature :global(.card.featured .media img) {
+      object-position: center;
+    }
+    /* 主题已经在右栏里竖着列出来了,左栏头条上面那排横向标签就不要了 */
+    .tabs {
+      display: none;
     }
     .cta {
       display: none;
     }
+  }
+  /* 右栏的主题列表:一行一个主题,名称在左、篇数在右,行与行之间一条细线(和下面的文章行同一种语气) */
+  .side-topics ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-end: 1px solid var(--border);
+  }
+  .side-topics a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
+    border-block-start: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .side-topics a:hover {
+    color: var(--link);
   }
   .masthead {
     padding-block: clamp(2.5rem, 6vw, 4.25rem) 1.75rem;
@@ -141,6 +228,11 @@ const site = Astro.site!;
     font-weight: 800;
     line-height: 1.18;
     letter-spacing: -0.025em;
+  }
+  /* 中文标题别把「透明网关」这类词从中间拆开:只在标点和空格处换行;一段超过整行宽时才允许硬拆 */
+  h1:lang(zh) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   .lead {
     max-inline-size: 38rem;
