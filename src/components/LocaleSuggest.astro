@@ -113,7 +113,7 @@ const { locale, label, hints } = Astro.props;
 
 <script>
   import { LOCALES } from "@/i18n/config";
-  import { BOT_UA, LOCALE_DISMISS_DAYS, LOCALE_DISMISS_KEY, LOCALE_STORAGE_KEY, matchBrowserLocale } from "@/lib/locale-pref";
+  import { BOT_UA, LOCALE_DISMISS_DAYS, LOCALE_DISMISS_KEY, LOCALE_STORAGE_KEY, cameFromSearch, matchBrowserLocale } from "@/lib/locale-pref";
 
   interface Hint {
     href: string;
@@ -127,6 +127,8 @@ const { locale, label, hints } = Astro.props;
   function init(box: HTMLElement, hints: Record<string, Hint>) {
     // 爬虫 / 自动化浏览器:什么都不显示
     if (BOT_UA.test(navigator.userAgent) || navigator.webdriver) return;
+    // 从搜索引擎点进来的读者:搜索结果已经按 hreflang 排了这个语言版本,不再问他要不要换(同一标签页后面的页面也不问)
+    if (cameFromSearch()) return;
 
     let stored: string | null = null;
     let dismissedAt = 0;

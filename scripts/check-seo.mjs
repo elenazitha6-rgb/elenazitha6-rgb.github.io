@@ -144,6 +144,7 @@ for (const p of pages) {
   for (const s of jumps) {
     if (!/navigator\.userAgent/.test(s) || !/navigator\.webdriver/.test(s)) err(where, "语言跳转脚本缺少爬虫 / 自动化浏览器护栏");
     if (!/localStorage\.getItem/.test(s) || !/if\(!l\|\|/.test(s)) err(where, "语言跳转脚本必须只在「用户手动选过语言」时才跳");
+    if (!/document\.referrer/.test(s) || !/sessionStorage/.test(s)) err(where, "语言跳转脚本缺少「从搜索引擎进来的读者不跳」的判断(document.referrer)");
     let targets = {};
     try {
       targets = JSON.parse(s.match(/var t=(\{.*?\});/)?.[1] ?? "{}");
