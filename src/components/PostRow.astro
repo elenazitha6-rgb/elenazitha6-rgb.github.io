@@ -42,9 +42,9 @@ const H = `h${headingLevel}` as "h2" | "h3";
   .row {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 16rem;
+    grid-template-columns: minmax(0, 1fr) clamp(11rem, 26vw, 18rem);
     align-items: center;
-    gap: clamp(1.25rem, 3vw, 2.5rem);
+    gap: clamp(1.25rem, 3vw, 2rem);
     padding-block: 1.75rem;
     border-block-start: 1px solid var(--border);
   }
@@ -94,8 +94,9 @@ const H = `h${headingLevel}` as "h2" | "h3";
   .title a:focus-visible {
     outline: none;
   }
+  /* 摘要宽度要和文字列接近(满宽 1120px 时文字列约 800px),不然摘要尽头到缩略图之间会空出一大块 */
   .desc {
-    max-inline-size: 42rem;
+    max-inline-size: 50rem;
     color: var(--text-muted);
     font-size: 0.98rem;
     line-height: 1.65;
