@@ -74,6 +74,7 @@ export const tr: Messages = {
     inviteHint: "Kayıt sırasında girin, 10 GB daha kazanın",
     copyCode: "Davet kodunu kopyala",
     codeCopied: "Kopyalandı",
+    closeFloat: "Kapat",
     /** 三条福利(顺序固定):注册赠送 / 邀请好友双方各得 / 用邀请码注册再得。标题取官网顶栏的说法;数字和不写合计的原因见 en.ts。 */
     features: [
       { title: "10 GB hediye", text: "Kayıtta 10 GB ücretsiz veri (tek seferlik, 1 ay geçerli); önce deneyin, sonra satın alın." },

@@ -75,6 +75,7 @@ export const zhHant: Messages = {
     inviteHint: "註冊時填寫,再得 10 GB",
     copyCode: "複製邀請碼",
     codeCopied: "已複製",
+    closeFloat: "關閉",
     /** 三条福利(顺序固定):注册赠送 / 邀请好友双方各得 / 用邀请码注册再得。标题取官网顶栏的说法;数字和不写合计的原因见 en.ts。 */
     features: [
       { title: "註冊即送 10 GB", text: "註冊贈送 10 GB 免費流量（僅一次，有效期 1 個月），先試再買。" },

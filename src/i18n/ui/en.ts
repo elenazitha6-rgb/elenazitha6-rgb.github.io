@@ -83,6 +83,7 @@ export const en = {
     inviteHint: "Enter it at sign-up for 10 GB extra",
     copyCode: "Copy invite code",
     codeCopied: "Copied",
+    closeFloat: "Close",
     /**
      * 三条福利(顺序固定):① 注册赠送 ② 邀请好友双方各得 ③ 用邀请码注册再得。
      * 标题取官网顶栏(shell.json)的说法,各语言用官网自己的话,不要改写;`text` 只在文末横版卡里显示。

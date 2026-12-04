@@ -75,6 +75,7 @@ export const ja: Messages = {
     inviteHint: "登録時に入力すると10 GB追加",
     copyCode: "招待コードをコピー",
     codeCopied: "コピーしました",
+    closeFloat: "閉じる",
     /** 三条福利(顺序固定):注册赠送 / 邀请好友双方各得 / 用邀请码注册再得。标题取官网顶栏的说法;数字和不写合计的原因见 en.ts。 */
     features: [
       { title: "登録で 10 GB 無料", text: "登録すると 10 GB の無料データ（1 回限り・有効期間 1 か月）。試してから購入できます。" },
