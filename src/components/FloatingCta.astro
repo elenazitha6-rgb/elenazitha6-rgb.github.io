@@ -1,19 +1,18 @@
 ---
+import CtaCard from "./CtaCard.astro";
 import Icon from "./Icon.astro";
 import type { Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/ui";
-import { INVITE_CODE, brandNameFor, officialLink } from "@/site";
 
 /**
- * 首页右上角的悬浮小卡(2026-12-03 用户:「广告太影响首条信息推荐了,我希望悬浮在右上角」)。
- * 之前首页是两栏,右栏放整张竖版推广卡,头条被挤窄、被它抢走视线;现在头条通栏,推广只留一张紧凑小卡:
- * 品牌头 + 一条福利 + 主按钮,可以关(关掉后本标签页内不再出现)。
+ * 首页右上角的悬浮推广卡(2026-12-03 用户:「广告太影响首条信息推荐了,我希望悬浮在右上角」,
+ * 又说「它之前的推广的产品优势呢,要一样啊」)。
+ * 里面就是文章页右栏同一张竖版推广卡(`CtaCard variant="side"`:品牌头 / 产品优势四项 / 福利 / 邀请码券 / 主按钮),内容和之前一样,
+ * 只是从首页右栏里拿出来,`position: fixed` 贴在视口右上角、落在 1120px 内容区右边的空白里,所以头条通栏、不被挤窄。
+ * 右上角加一个关闭按钮,关掉后本标签页内不再出现(sessionStorage)。
  *
- * 位置(都不压头条):
- * - ≥ 1720px:`position: fixed`,贴视口右上角,落在 1120px 内容区右边的空白里,滚动时跟着走;
- * - 1160–1719px:右边没有空白可放,改成 `position: absolute`,落在页头(标题 / 导语)右侧的空白里,跟页面一起滚走,不会盖住头条;
- * - < 1160px:不显示,首页头条下面有流内的横版推广卡(`CtaCard`)。
- * 福利只放第一条「注册即送 10 GB」,邀请码在主按钮的链接里(`?invite=`)并会写进剪贴板;完整的福利和邀请码券在文末横版卡和文章页侧栏里。
+ * 只有视口 ≥ 1780px 才有这块空白(内容区 1120px + 两边各 ≥ 18rem 的卡片和边距);窄一点的屏幕悬浮卡会压到头条,所以不显示,
+ * 首页头条下面流内的横版推广卡(`CtaCard` banner)顶上去,同样有产品优势。两个断点要一起改(index.astro 里 `.cta` 在同一宽度上隐藏)。
  */
 interface Props {
   locale: Locale;
@@ -21,27 +20,14 @@ interface Props {
 }
 const { locale, placement } = Astro.props;
 const m = getMessages(locale);
-const registerHref = officialLink(locale, "/register", placement, { invite: INVITE_CODE });
-const perk = m.cta.features[0]!.title;
 ---
 
-<aside class="float" id="home-float" aria-label={brandNameFor(locale)}>
-  <div class="head">
-    <img src="/brand/logo-64.webp" srcset="/brand/logo-64.webp 1x, /brand/logo-96.webp 2x" width="36" height="36" alt="" decoding="async" />
-    <p class="name">{brandNameFor(locale)}</p>
-    <button type="button" class="close" data-float-close aria-label={m.cta.closeFloat} title={m.cta.closeFloat}>
-      <Icon name="close" size={16} strokeWidth={2.2} />
-    </button>
-  </div>
-  <p class="perk">
-    <span class="check"><Icon name="check" size={12} strokeWidth={3} /></span>
-    <span>{perk}</span>
-  </p>
-  <a class="go" href={registerHref} rel="noopener" data-copy-code={INVITE_CODE}>
-    <span>{m.cta.primary}</span>
-    <Icon name="arrow" size={16} strokeWidth={2.4} class="arrow" />
-  </a>
-</aside>
+<div class="float" id="home-float">
+  <CtaCard locale={locale} variant="side" placement={placement} />
+  <button type="button" class="close" data-float-close aria-label={m.cta.closeFloat} title={m.cta.closeFloat}>
+    <Icon name="close" size={16} strokeWidth={2.2} />
+  </button>
+</div>
 {/* 紧跟在卡片后面同步执行,首帧之前就把关掉过的卡片藏起来,不闪一下 */}
 <script is:inline>
   try {
@@ -52,70 +38,35 @@ const perk = m.cta.features[0]!.title;
 <style>
   .float {
     display: none;
-    z-index: 40;
-    inline-size: 16rem;
-    gap: 0.6rem;
-    padding: 0.8rem 0.85rem 0.85rem;
-    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-    border-radius: var(--radius-lg);
-    background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 70%);
-    box-shadow: var(--shadow-sm), 0 14px 32px -14px rgb(5 129 250 / 0.38);
-    overflow: hidden;
-  }
-  .float::before {
-    content: "";
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: 3px;
-    background: var(--gradient);
   }
   .float[hidden] {
     display: none;
   }
-  @media (min-width: 1160px) {
+  @media (min-width: 1780px) {
     .float {
-      display: grid;
-      position: absolute;
-      inset-block-start: 3rem;
-      inset-inline-end: 0;
-    }
-  }
-  @media (min-width: 1720px) {
-    .float {
+      display: block;
       position: fixed;
+      z-index: 40;
       inset-block-start: calc(var(--header-h) + 1.25rem);
       inset-inline-end: 1.25rem;
+      inline-size: 18rem;
+    }
+    /* 视口很矮时卡片自己滚动,不超出屏幕底边(阴影在卡片自己身上,不会被裁) */
+    .float :global(.cta) {
+      max-block-size: calc(100vh - var(--header-h) - 2.5rem);
+      overflow-y: auto;
     }
   }
-
-  .head {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .head img {
-    display: block;
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
-    border-radius: 0.6rem;
-    box-shadow: 0 3px 10px rgb(5 129 250 / 0.26);
-  }
-  .name {
-    margin: 0;
-    color: var(--text);
-    font-size: 1.05rem;
-    font-weight: 850;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-  }
+  /* 关闭按钮叠在卡片右上角,和品牌名同一行 */
   .close {
+    position: absolute;
+    inset-block-start: 0.85rem;
+    inset-inline-end: 0.8rem;
+    z-index: 1;
     display: grid;
     place-items: center;
     inline-size: 1.75rem;
     block-size: 1.75rem;
-    margin-inline-end: -0.25rem;
     border: 0;
     border-radius: 50%;
     background: transparent;
@@ -130,64 +81,6 @@ const perk = m.cta.features[0]!.title;
   .close:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 1px;
-  }
-
-  .perk {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0;
-    color: var(--text);
-    font-size: 0.9rem;
-    font-weight: 650;
-    line-height: 1.4;
-  }
-  .check {
-    flex: none;
-    display: grid;
-    place-items: center;
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-    color: var(--link);
-  }
-
-  /* 主按钮:和推广卡同一套渐变,两端压在第 7 / 8 档蓝上(白字 ≥ 4.9:1) */
-  .go {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    min-block-size: 2.6rem;
-    padding: 0.55rem 0.9rem;
-    border-radius: 999px;
-    background: linear-gradient(100deg, var(--brand-800) 0%, var(--brand-700) 100%);
-    box-shadow: 0 10px 22px -10px rgb(6 112 214 / 0.75);
-    color: #fff;
-    font-size: 0.88rem;
-    font-weight: 800;
-    line-height: 1.3;
-    text-align: center;
-    text-decoration: none;
-    text-wrap: balance;
-    transition: filter 0.15s;
-  }
-  .go:hover {
-    color: #fff;
-    filter: brightness(1.08);
-  }
-  .go:focus-visible {
-    outline: 3px solid rgb(5 129 250 / 0.4);
-    outline-offset: 3px;
-  }
-  html[data-theme="dark"] .go {
-    background: linear-gradient(100deg, #2f97fb 0%, #62b0fc 100%);
-    box-shadow: 0 10px 22px -10px rgb(47 151 251 / 0.6);
-    color: #04111f;
-  }
-  html[data-theme="dark"] .go:hover {
-    color: #04111f;
   }
 </style>
 

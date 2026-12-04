@@ -38,7 +38,7 @@ const site = Astro.site!;
   active="articles"
   jsonLd={[graph([organizationNode(site, locale), websiteNode(site, locale), blogNode(site, locale, posts)])]}
 >
-  {/* 头条通栏。推广只留右上角一张悬浮小卡(FloatingCta,≥1160px 才显示,不占版面、不挤头条);窄屏退回头条下面流内的横版卡。 */}
+  {/* 头条通栏。宽屏(≥1780px)推广是右上角悬浮的完整推广卡(FloatingCta,不占版面、不挤头条);再窄一点放不下,退回头条下面流内的横版卡。 */}
   <div class="container top">
     {posts.length > 0 && <FloatingCta locale={locale} placement="home_float" />}
     <header class="masthead">
@@ -75,7 +75,7 @@ const site = Astro.site!;
   {
     posts.length > 0 && (
       <>
-        {/* 窄屏(< 1160px)的推广卡:放在头条下面、文章列表上面,第二屏就能看到,不用滚到页尾,在内容流里。宽屏有右上角的悬浮小卡,这张用 CSS 隐藏。 */}
+        {/* 视口 < 1780px 的推广卡:放在头条下面、文章列表上面,第二屏就能看到,不用滚到页尾,在内容流里。≥1780px 有右上角的悬浮卡,这张用 CSS 隐藏。 */}
         <div class="container cta">
           <CtaCard locale={locale} placement="home_banner" />
         </div>
@@ -96,12 +96,8 @@ const site = Astro.site!;
 </BaseLayout>
 
 <style>
-  /* 悬浮小卡(FloatingCta)相对这个容器定位(1160–1719px 时 absolute,≥1720px 时 fixed,见它自己的样式) */
-  .top {
-    position: relative;
-  }
-  /* ≥1160px 有悬浮小卡,流内的横版推广卡就不要了 */
-  @media (min-width: 1160px) {
+  /* ≥1780px 有右上角的悬浮推广卡(FloatingCta,断点要和它一致),流内的横版推广卡就不要了 */
+  @media (min-width: 1780px) {
     .cta {
       display: none;
     }
