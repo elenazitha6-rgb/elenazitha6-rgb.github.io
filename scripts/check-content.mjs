@@ -1,7 +1,7 @@
 // 内容检查:`npm run check:content`。在构建前跑,发现问题直接退出码 1。
 // 检查文章 frontmatter 的长度和字段、FAQ 数量、各语言译文是否齐全且和英文一致、
 // 站内链接 / 官网链接的语言前缀、以及不能出现在对外文案里的说法(见 CLAUDE.md)。
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
@@ -102,9 +102,20 @@ for (const p of posts) {
     if (n < lo || n > hi) warn(rel, `「${heading.trim().slice(0, 40)}」下第一段 ${n} ${cjk ? "字" : "词"},建议 ${lo}–${hi}(自包含的简短回答)`);
   }
 
-  // 链接:站内文章链接要带本语言前缀;官网链接要带本语言前缀(/ip 例外)
+  // 正文图片和文章链接分开检查。支持 Markdown 的普通地址与尖括号地址。
   const prefix = locale === "en" ? "" : `/${locale}`;
-  for (const [, href] of body.matchAll(/\]\(([^)\s]+)\)/g)) {
+  for (const [, image, label, angled, plain] of prose.matchAll(/(!?)\[([^\]\n]*)\]\(\s*(?:<([^>\n]+)>|([^\s)]+))(?:\s+"[^"\n]*")?\s*\)/g)) {
+    const href = angled ?? plain;
+    if (image) {
+      if (!label.trim()) err(rel, `正文配图缺少替代文本:${href}`);
+      if (!/^\/figures\/[a-z0-9-]+\.(?:svg|webp|png|jpe?g)$/.test(href)) {
+        err(rel, `正文配图必须使用 public/figures 下的静态图片:${href}`);
+      } else if (!existsSync(path.join(root, "public", href))) {
+        err(rel, `正文配图不存在:${href}`);
+      }
+      continue;
+    }
+    // 站内文章链接和官网链接都要带本语言前缀(/ip 例外)。
     if (href.startsWith("/")) {
       const m = href.match(/^(?:\/(zh|zh-Hant|ja|ru|fa|tr))?\/posts\/([^/]+)\/$/);
       if (!m) {

@@ -2,6 +2,7 @@
 title: "How a Network Gateway Works (and When You Need One)"
 description: "A network gateway is one always-on Linux machine that routes every device pointed at it, so TVs and consoles need no app. Learn the setup steps and limits."
 pubDate: 2026-11-19T16:52:00+08:00
+updatedDate: 2026-12-05
 category: gateway
 term: "Network gateway"
 tags: [network gateway, side router, transparent proxy, Linux, smart TV]
@@ -52,6 +53,18 @@ Install once, then point your devices at the machine. The whole job is five step
 3. **Run it as root** on the Debian or Ubuntu machine.
 4. **Point a device at it.** On the TV, console or computer, set the gateway and DNS to the machine’s local address. You can also set this once in your router’s DHCP settings, so devices pick it up automatically.
 5. **Check the result.** On a device behind the gateway, run `curl https://www.anbolink.com/ip` or open the free [IP lookup tool](https://www.anbolink.com/tools/ip-lookup) and confirm the address is the one you expect.
+
+## How can you test the gateway without disrupting the whole network?
+
+Change the settings on one device first. Keep the rest of the network unchanged until that device can reach both an internet service and the local resources it normally uses.
+
+![A TV and game console reach an internet service through the network gateway. A dashed line shows a laptop connecting directly to a local printer.](</figures/network-gateway-explained.svg>)
+
+The path through the gateway and the local path are worth checking separately. A successful public IP check doesn’t tell you whether the device can still reach a printer or a file share on your network.
+
+1. **Record the starting settings.** Note whether the device gets its settings automatically. If you’ve set them manually, write down the current gateway and DNS values so you can restore them.
+2. **Test a local connection and an internet connection.** Try a local resource that worked before the change, then open an ordinary HTTPS site by name. If the local resource works but the site’s name doesn’t resolve, check DNS before changing the gateway again.
+3. **Restore the previous settings if either check fails.** Switch the device back to automatic configuration or re-enter the original manual values. Confirm both checks pass before trying again. Leave the router’s DHCP settings alone until the one-device test succeeds.
 
 ## What are the catches?
 

@@ -2,6 +2,7 @@
 title: "AI-Optimized Routes: What You Get and What You Don’t"
 description: "AI-optimized routes pair AI-tuned routes with a residential or ISP residential IP exit. They don’t guarantee access, speed or uptime. Here’s what to expect."
 pubDate: 2026-11-24T11:14:00+08:00
+updatedDate: 2026-12-05
 category: ai
 term: "AI-optimized routes"
 tags: [AI-optimized routes, residential IP, Dedicated IP, TUN mode, AI tools]
@@ -58,6 +59,18 @@ Use one address consistently, send only the right apps through it, then verify. 
 2. **Decide what goes through.** App-level routing sends only the apps you choose. TUN mode also captures apps that ignore system proxy settings.
 3. **Verify the address.** Run `curl https://www.anbolink.com/ip` or use the free [IP lookup tool](https://www.anbolink.com/tools/ip-lookup), then read the organization and type.
 4. **Use each platform within its terms.** Access policies belong to the platform and they change.
+
+## Where should you look when an AI request fails?
+
+Start by finding out whether the request left the device, reached the network access point, or received a response from the AI service. Those are separate checks: a working connection to the access point says nothing about whether the service will accept a request.
+
+![The path runs from a device through a network access point to an AI service shown inside its own dashed boundary.](</figures/ai-optimized-routes-explained.svg>)
+
+1. **Device:** Note which app or browser profile failed and what error it showed. A check in a different browser may use a different route, so it doesn’t tell you which path the failing app took.
+2. **Access point:** From the affected app or profile, try a harmless request to an address-check page you’re allowed to use. If the address isn’t what you expected, review the app’s routing settings before changing anything else.
+3. **Service:** If the request reaches the service and it reports an account, quota or access-policy issue, follow the service’s guidance. Don’t keep changing routes in response to a policy denial.
+
+If the problem started after a settings change, restore the last known working, approved setup and check again. If you need support, share the time, affected app and exact error message, but leave out API keys and prompt contents.
 
 ## What should you check before you buy?
 

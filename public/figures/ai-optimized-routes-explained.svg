@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">Connection path and service boundary</title>
+  <desc id="desc">The device connects to a network entry point. The external service is in a separate dashed boundary.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8" refY="5" orient="auto-start-reverse"><path d="m2 1 6 4-6 4" fill="none" stroke="#0560b5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect width="960" height="440" rx="31" fill="#f7fbff"/>
+  <rect x="1" y="1" width="958" height="438" rx="31" fill="none" stroke="#bcd3e6" stroke-width="2"/>
+    <rect x="47" y="72" width="522" height="296" rx="27" fill="#ffffff" stroke="#bcd3e6" stroke-width="2"/>
+  <rect x="631" y="72" width="282" height="296" rx="27" fill="#ffffff" stroke="#bcd3e6" stroke-width="2" stroke-dasharray="7 7"/>
+  <path d="M208 220H392" fill="none" stroke="#0560b5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M514 220H702" fill="none" stroke="#0560b5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 9" marker-end="url(#arrow)"/>
+  <circle cx="150" cy="220" r="65" fill="#ffffff" stroke="#bcd3e6" stroke-width="2"/><g transform="translate(111.5 181.5) scale(1.375)" fill="none" stroke="#142e43" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="42" height="30" rx="4"/><path d="M7 42h42l5 7H2zM24 42h8"/></g>
+  <circle cx="453" cy="220" r="65" fill="#e9f3fb" stroke="#0560b5" stroke-width="2"/><g transform="translate(414.5 181.5) scale(1.375)" fill="none" stroke="#0560b5" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="26" width="46" height="20" rx="5"/><path d="M12 26V17m32 9V17M13 37h2m10 0h2m10 0h6m-24-19a12 12 0 0 1 18 0m-23-6a19 19 0 0 1 28 0"/></g>
+  <circle cx="772" cy="220" r="65" fill="#ffffff" stroke="#bcd3e6" stroke-width="2"/><g transform="translate(733.5 181.5) scale(1.375)" fill="none" stroke="#142e43" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="42" height="17" rx="4"/><rect x="7" y="31" width="42" height="17" rx="4"/><path d="M14 16h2m-2 23h2m8-23h17m-17 23h17"/></g>
+</svg>

@@ -2,6 +2,7 @@
 title: "ISP Residential IP: What It Is and How to Check Yours"
 description: "An ISP residential IP belongs to a consumer internet provider’s network, not a data center. See how it differs, when it matters and how to check any IP."
 pubDate: 2026-11-13T10:26:00+08:00
+updatedDate: 2026-12-05
 category: ip-types
 term: "ISP residential IP"
 tags: [ISP residential IP, residential IP, data center IP, ASN, IP lookup]
@@ -50,6 +51,18 @@ Connect through the address, then look it up and read three fields: the organiza
 2. In a terminal, run `curl https://www.anbolink.com/ip`, or open the free [IP lookup tool](https://www.anbolink.com/tools/ip-lookup).
 3. Read the organization. A hosting or cloud company suggests a data center IP; a consumer internet provider suggests a residential or ISP IP.
 4. Repeat in a second lookup tool if the decision matters. Databases don’t always agree.
+
+## What should you do when the labels disagree?
+
+Check what each source actually measures before deciding which answer matters. Network registration, an IP database’s usage label and an application’s decision are three different kinds of evidence. They don’t have to agree.
+
+![Three layers show network registration, an IP database’s classification, and an application’s own decision.](</figures/isp-residential-ip-explained.svg>)
+
+1. **Network registration:** Look up the exact address using a registry’s [RDAP lookup](https://www.arin.net/resources/registry/whois/). The registration helps identify who holds the address block; it doesn’t tell you whether that particular address serves a household.
+2. **IP database:** Compare the usage labels for the same address and record the source and date. If one lookup shows IPv4 and the other shows IPv6, you’re comparing different addresses, not conflicting labels for one address.
+3. **Application decision:** If you’re debugging your own service, check the rule or log entry that explains the result. For a third-party service, use its support channel rather than assuming its decision came from the public lookup you ran.
+
+For an inventory or support ticket, keep the registry result and the usage label in separate fields. When the classification is unclear, mark it as disputed instead of presenting one database’s label as a confirmed fact.
 
 ## When does an ISP residential IP matter?
 

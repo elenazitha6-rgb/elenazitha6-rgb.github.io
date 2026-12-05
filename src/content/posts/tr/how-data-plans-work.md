@@ -2,6 +2,7 @@
 title: "Veri Paketi Nedir? AnboVPN’de Sıfırlama, Ek Paket ve Bakiye"
 description: "AnboVPN veri paketi veriye göre hesaplanır, her ay sipariş gününde 12:00’de (Pekin saati) sıfırlanır. Her IP türünün bakiyesi ayrıdır; yetmezse ek paket alınır."
 pubDate: 2026-11-27T15:31:00+08:00
+updatedDate: 2026-12-05
 category: ip-types
 term: "Veri paketi"
 featured: true
@@ -50,6 +51,14 @@ Bilmeniz gereken üç kural:
 3. **Hemen kullanılır.** Ödemeden sonra beklemeden harcayabilirsiniz.
 
 Yani ek paket, ay içindeki ani ihtiyaç içindir; stok yapmak için değil. Her ay ek pakete ihtiyaç duyuyorsanız aylık verisi daha yüksek bir dönem seçmek daha mantıklı olabilir.
+
+## Ek paket mi, daha yüksek aylık kota mı?
+
+Kararı tek bir yoğun güne bakarak vermeyin. Aynı bağlantı türünde birkaç dönem üst üste veri yetmiyorsa, bir sonraki alımda daha yüksek aylık kota seçeneklerine bakın. Yalnızca bu döneme özgü bir iş varsa, ek paket almadan önce iş için gereken tahmini veri miktarını paketin kalan bakiyesiyle karşılaştırın. Üç aylık bir paketin size yetip yetmeyeceğini hesaplarken de üç ayın toplamını değil, aylık kotayı baz alın.
+
+![Bağlantı türlerinin ayrı veri bakiyeleri, her dönemde sıfırlama ve yalnızca aynı türe veri ekleyen ek paket; çizim ölçekli değildir](</figures/how-data-plans-work.svg>)
+
+Çizimde her belge ayrı bir veri hesabını, döngü oku her hesap dönemindeki sıfırlamayı gösterir. Ek paket yalnızca aynı türdeki geçerli veri paketini tamamlar; simgelerin boyutu veri miktarını göstermez. İşi erteleyebiliyorsanız sipariş gününe göre bir sonraki sıfırlamayı ve paketin bitiş tarihini ayrı ayrı kontrol edin. Kota ve kullanım süresi için seçtiğiniz paketin açıklaması esas alınır.
 
 ## Kayıtta verilen ücretsiz 10 GB nerede geçerli?
 

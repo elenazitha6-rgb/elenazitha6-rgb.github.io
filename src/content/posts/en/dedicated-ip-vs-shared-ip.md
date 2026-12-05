@@ -2,6 +2,7 @@
 title: "Dedicated IP or Shared IP? A Plain-English Buyer’s Guide"
 description: "A shared IP is used by many people at once; a Dedicated IP belongs to one user. Choose shared for everyday browsing, dedicated for allowlists and stable logins."
 pubDate: 2026-11-10T15:42:00+08:00
+updatedDate: 2026-12-05
 category: ip-types
 term: "Dedicated IP"
 featured: true
@@ -30,6 +31,10 @@ A **Dedicated IP** is an IP address assigned to one user, so the address you con
 | Typical cost | Lower | Higher |
 | Sensible default for | Everyday browsing, changing regions | Anything that needs one consistent address |
 
+![On the left, three people connect through one shared address. On the right, one person connects through a separate Dedicated IP.](</figures/dedicated-ip-vs-shared-ip.svg>)
+
+Count users, not devices. A laptop and a phone can both use the same Dedicated IP without making it a shared IP. The distinction is whether other users also send traffic through that address.
+
 ## Which one should you pick?
 
 Start from the problem you are trying to solve, not from the feature list. If you can't name a reason the address itself has to stay the same, you almost certainly want a shared IP.
@@ -55,6 +60,14 @@ Some services ask you to re-verify when your sign-in location keeps jumping arou
 ### The bad-neighbor effect
 
 On a shared address, someone else's behavior can make a site challenge or restrict everyone on it. A Dedicated IP takes that variable away, because the only traffic on it is yours.
+
+## How do you switch an allowlisted service to a Dedicated IP safely?
+
+Test the new address with one device before changing anything your colleagues rely on. An allowlist change can lock you out of the very admin page you need to undo it, so agree on a recovery path with the service owner first.
+
+1. **Confirm what the service accepts.** Ask the administrator whether it expects IPv4, IPv6 or both, and which application actually needs the approved address. A browser check doesn’t tell you what address a separate database client uses.
+2. **Try a low-risk request.** Once the administrator approves the new address, test a routine read-only action from the intended app. If available, ask the administrator to verify the source address in the service log rather than relying on a browser lookup alone.
+3. **Leave the previous access method in place until the test passes, if policy allows.** If the test fails, restore the previous connection settings and tell the administrator what you observed. Don’t widen the allowlist just to make the test pass.
 
 ## What does a Dedicated IP not do?
 

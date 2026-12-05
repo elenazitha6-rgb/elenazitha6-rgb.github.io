@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">Separate balances, reset, and top-up</title>
+  <desc id="desc">Two ledgers are kept separate. A scheduled reset and a purchased top-up are illustrated beside one ledger. No amounts or durations are represented.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="8" refY="5" orient="auto-start-reverse"><path d="m2 1 6 4-6 4" fill="none" stroke="#0560b5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+  <rect width="960" height="440" rx="31" fill="#f7fbff"/>
+  <rect x="1" y="1" width="958" height="438" rx="31" fill="none" stroke="#bcd3e6" stroke-width="2"/>
+    <rect x="60" y="58" width="342" height="324" rx="27" fill="#ffffff" stroke="#bcd3e6" stroke-width="2"/>
+  <rect x="466" y="58" width="434" height="324" rx="27" fill="#ffffff" stroke="#bcd3e6" stroke-width="2" stroke-dasharray="7 7"/>
+  <path d="M742 135H724Q700 135 700 159V194Q700 220 673 220H652" fill="none" stroke="#0560b5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M742 305H724Q700 305 700 281V246Q700 220 673 220H652" fill="none" stroke="#0560b5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <circle cx="231" cy="220" r="76" fill="#e9f3fb" stroke="#0560b5" stroke-width="2"/><g transform="translate(192.5 181.5) scale(1.375)" fill="none" stroke="#0560b5" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5h20l8 8v38H15a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM34 5v10h9M18 24h18m-18 8h18m-18 8h13"/></g>
+  <circle cx="581" cy="220" r="64" fill="#e9f3fb" stroke="#0560b5" stroke-width="2"/><g transform="translate(542.5 181.5) scale(1.375)" fill="none" stroke="#0560b5" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5h20l8 8v38H15a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM34 5v10h9M18 24h18m-18 8h18m-18 8h13"/></g>
+  <circle cx="796" cy="135" r="46" fill="#ffffff" stroke="#bcd3e6" stroke-width="2"/><g transform="translate(767.94 106.94) scale(1.00214)" fill="none" stroke="#142e43" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><path d="M47 20a20 20 0 1 0 1 17m-1-27v12H35"/></g>
+  <circle cx="796" cy="305" r="46" fill="#ffffff" stroke="#bcd3e6" stroke-width="2"/><g transform="translate(767.94 276.94) scale(1.00214)" fill="none" stroke="#142e43" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="22"/><path d="M18 28h20m-10-10v20"/></g>
+</svg>
